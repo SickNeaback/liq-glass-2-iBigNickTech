@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iBigNickTech — All Things Apple</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #0071e3;
+  --accent-soft: rgba(0,113,227,0.10);
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #aeaeb2;
+  --bg: #f2f2f7;
+  --surface: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.85);
+  --glass-shadow: 0 8px 40px rgba(0,0,0,0.10), 0 1.5px 0 rgba(255,255,255,0.9) inset;
+  --glass-heavy: rgba(255,255,255,0.62);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── LIQUID GLASS NAV ─── */
+nav {
+  position: fixed;
+  top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 1000;
+  width: calc(100% - 48px);
+  max-width: 1100px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 20px;
+  gap: 0;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(50px) saturate(1.3) brightness(1.05) contrast(1.02);
+  -webkit-backdrop-filter: blur(50px) saturate(1.3) brightness(1.05) contrast(1.02);
+  border: 1px solid rgba(255,255,255,0.60);
+  border-radius: 28px;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.85) inset,
+    0 -1px 0 rgba(0,0,0,0.03) inset,
+    0 8px 32px rgba(0,0,0,0.08),
+    0 2px 8px rgba(0,0,0,0.04);
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+nav::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 16px; right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,1) 40%, rgba(255,255,255,1) 60%, transparent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+nav.scrolled {
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 2px 0 rgba(255,255,255,0.85) inset, 0 12px 48px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.nav-logo {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.4px;
+  flex-shrink: 0;
+  margin-right: auto;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 18px;
+  transition: background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: rgba(0,0,0,0.06);
+}
+
+.nav-subscribe {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  margin-left: 6px;
+  background: var(--accent) !important;
+  color: white !important;
+  font-size: 13.5px;
+  font-weight: 500 !important;
+  border-radius: 18px;
+  text-decoration: none;
+  transition: opacity 0.18s, transform 0.15s;
+  box-shadow: 0 2px 8px rgba(0,113,227,0.35);
+}
+
+.nav-subscribe:hover {
+  opacity: 0.88 !important;
+  transform: translateY(-1px);
+  background: var(--accent) !important;
+  color: white !important;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% -10%, rgba(200,220,255,0.7) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(180,210,255,0.35) 0%, transparent 60%),
+    linear-gradient(180deg, #eef4ff 0%, #f2f2f7 55%, #f2f2f7 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 24px 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: 0.45;
+}
+.orb-1 { width:500px;height:500px;top:-80px;left:-100px;background:radial-gradient(circle,#c8e0ff,transparent 70%); animation:orb-drift 20s ease-in-out infinite; }
+.orb-2 { width:400px;height:400px;bottom:-60px;right:-80px;background:radial-gradient(circle,#d4e8ff,transparent 70%); animation:orb-drift 25s ease-in-out infinite reverse; }
+.orb-3 { width:300px;height:300px;top:40%;right:5%;background:radial-gradient(circle,#e0f0ff,transparent 70%); animation:orb-drift 16s ease-in-out infinite 4s; }
+
+@keyframes orb-drift {
+  0%,100%{transform:translate(0,0);}
+  33%{transform:translate(20px,-15px);}
+  66%{transform:translate(-15px,20px);}
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  background: rgba(0,113,227,0.08);
+  border: 1px solid rgba(0,113,227,0.22);
+  padding: 6px 16px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #0071e3;
+  animation: live-pulse 2s infinite;
+}
+@keyframes live-pulse {
+  0%,100%{box-shadow:0 0 0 0 rgba(0,113,227,0.5);}
+  50%{box-shadow:0 0 0 5px rgba(0,113,227,0);}
+}
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -3px;
+  line-height: 1.0;
+  margin-bottom: 22px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 19px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.65;
+  margin-bottom: 48px;
+}
+
+.hero-cta-group { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 28px;
+  background: var(--accent); color: white; font-size: 15px; font-weight: 500;
+  border-radius: 23px; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0,113,227,0.38);
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-glass-light {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 28px;
+  background: rgba(255,255,255,0.60); color: var(--text-primary);
+  font-size: 15px; font-weight: 500; border-radius: 23px; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 2px 0 rgba(255,255,255,0.95) inset, 0 4px 16px rgba(0,0,0,0.09);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-glass-light:hover { background: rgba(255,255,255,0.80); transform: translateY(-1px); }
+
+/* ─── CHROME DIVIDER (2008 Apple tribute) ─── */
+.chrome-divider {
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #d0d0d0 15%, #f0f0f0 40%, #ffffff 50%, #f0f0f0 60%, #d0d0d0 85%, transparent 100%);
+}
+
+.chrome-bar {
+  background: linear-gradient(180deg, #f0f0f0 0%, #e2e2e2 50%, #d8d8d8 100%);
+  border-top: 1px solid #f8f8f8;
+  border-bottom: 1px solid #c0c0c0;
+  padding: 9px 24px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 12px; color: #555;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  flex-wrap: wrap;
+}
+.chrome-bar strong { color: #333; font-weight: 600; }
+.chrome-sep { color: #bbb; }
+
+/* ─── SECTIONS ─── */
+.section { padding: 80px 24px; max-width: 1080px; margin: 0 auto; }
+
+.section-label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+}
+.section-title {
+  font-size: clamp(30px, 4vw, 46px); font-weight: 700;
+  letter-spacing: -1px; color: var(--text-primary); margin-bottom: 12px; line-height: 1.1;
+}
+.section-sub {
+  font-size: 17px; color: var(--text-secondary); max-width: 520px;
+  line-height: 1.6; margin-bottom: 44px;
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(255,255,255,0.90);
+  border-radius: 24px;
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.95) inset,
+    0 -1px 0 rgba(0,0,0,0.04) inset,
+    0 12px 48px rgba(0,0,0,0.09),
+    0 2px 8px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+/* ─── FEATURED ARTICLE ─── */
+.featured-article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+  position: relative;
+}
+
+@media(max-width:720px){
+  .featured-article { grid-template-columns:1fr; }
+  nav .nav-links li:not(:last-child) { display:none; }
+}
+
+.featured-visual {
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #ddeeff 0%, #eaf3ff 40%, #f0f7ff 100%);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 300px;
+}
+
+.featured-visual::before {
+  content:'';position:absolute;inset:0;
+  background: radial-gradient(ellipse 70% 70% at 60% 40%, rgba(0,113,227,0.12), transparent 70%);
+}
+
+/* iPhone Fold illustration */
+.fold-wrap {
+  position: relative; width: 200px; height: 260px;
+  animation: float-gentle 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,80,200,0.22));
+}
+@keyframes float-gentle {
+  0%,100%{transform:translateY(0) rotate(-2deg);}
+  50%{transform:translateY(-10px) rotate(-2deg);}
+}
+.fold-body {
+  width:200px;height:260px;
+  background: linear-gradient(145deg,#ffffff,#e8eef8);
+  border-radius:26px;
+  border:1.5px solid rgba(200,215,240,0.8);
+  position:relative;overflow:hidden;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.95) inset, 0 -1px 0 rgba(0,0,0,0.08) inset;
+}
+.fold-hinge-bar {
+  position:absolute;top:50%;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#c8d4e8,#e8eef8,#ffffff,#e8eef8,#c8d4e8);
+  transform:translateY(-50%);z-index:3;
+  box-shadow:0 0 8px rgba(0,100,200,0.15);
+}
+.fold-screen-top,.fold-screen-bot {
+  position:absolute;left:6px;right:6px;
+  background:linear-gradient(135deg,#f0f6ff,#e8f2ff);
+  border-radius:18px 18px 4px 4px;
+  overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;padding:10px 8px;
+}
+.fold-screen-top {top:6px;height:calc(50% - 11px);border-radius:18px 18px 4px 4px;}
+.fold-screen-bot {top:calc(50%+5px);bottom:6px;height:auto;border-radius:4px 4px 18px 18px;}
+.fold-time-txt {font-size:9px;font-weight:600;color:#1d1d1f;letter-spacing:0.03em;}
+.fold-status-bar {width:70%;height:1.5px;background:linear-gradient(90deg,transparent,rgba(0,113,227,0.4),transparent);border-radius:2px;}
+.fold-app-row {display:flex;gap:5px;}
+.fapp {width:22px;height:22px;border-radius:6px;}
+.fold-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;padding:2px;}
+.fgapp {width:100%;aspect-ratio:1;border-radius:7px;}
+
+/* Spec badges */
+.spec-badge {
+  position:absolute;
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(20px) saturate(1.8);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);
+  border:1px solid rgba(255,255,255,0.92);
+  border-radius:14px;padding:9px 14px;
+  font-size:11px;font-weight:500;color:var(--text-secondary);
+  white-space:nowrap;
+  box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 4px 16px rgba(0,0,0,0.09);
+}
+.spec-badge .bv {display:block;font-size:15px;font-weight:700;color:var(--accent);margin-bottom:1px;}
+.sb1{bottom:22%;left:6%;animation:sbf 5s ease-in-out infinite;}
+.sb2{top:18%;right:5%;animation:sbf 5s ease-in-out infinite 1.8s;}
+.sb3{bottom:10%;right:8%;animation:sbf 5s ease-in-out infinite 3.5s;}
+@keyframes sbf{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* Featured article content */
+.featured-content {
+  padding: 48px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+
+.cat-pill {
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--accent);background:rgba(0,113,227,0.08);
+  border:1px solid rgba(0,113,227,0.18);padding:4px 12px;border-radius:20px;
+  width:fit-content;margin-bottom:16px;
+}
+.cat-pill::before{content:'●';font-size:6px;}
+
+.featured-content h2 {
+  font-size:28px;font-weight:700;color:var(--text-primary);
+  letter-spacing:-0.5px;line-height:1.2;margin-bottom:14px;
+}
+.featured-content .excerpt {
+  font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:24px;
+}
+.article-meta {
+  display:flex;align-items:center;gap:12px;font-size:12px;
+  color:var(--text-tertiary);margin-bottom:28px;flex-wrap:wrap;
+}
+.article-meta span{display:flex;align-items:center;gap:4px;}
+
+.read-more {
+  display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 22px;
+  background:var(--accent);color:white;font-size:13.5px;font-weight:500;
+  border-radius:20px;cursor:pointer;text-decoration:none;
+  box-shadow:0 3px 12px rgba(0,113,227,0.32);
+  transition:opacity 0.18s,transform 0.15s;width:fit-content;
+}
+.read-more:hover{opacity:0.88;transform:translateY(-1px);}
+.read-more::after{content:'→';}
+
+/* ─── MODAL OVERLAY ─── */
+.modal-overlay {
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(240,244,255,0.55);
+  backdrop-filter:blur(32px) saturate(1.6);
+  -webkit-backdrop-filter:blur(32px) saturate(1.6);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:20px 16px 20px;
+  overflow-y:auto;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+
+.modal-box {
+  background:rgba(255,255,255,0.78);
+  border:1px solid rgba(255,255,255,0.95);
+  border-radius:24px;
+  backdrop-filter:blur(48px) saturate(2);
+  -webkit-backdrop-filter:blur(48px) saturate(2);
+  box-shadow:0 2px 0 rgba(255,255,255,0.98) inset,0 32px 100px rgba(0,0,0,0.16);
+  width:100%;max-width:760px;
+  transform:translateY(24px) scale(0.97);
+  transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow:hidden;
+  margin:auto;
+}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+
+.modal-head {
+  padding:36px 44px 28px;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  position:relative;
+  background:rgba(255,255,255,0.55);
+}
+.modal-close {
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,0.07);border:none;
+  font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--text-secondary);transition:background 0.18s;line-height:1;
+}
+.modal-close:hover{background:rgba(0,0,0,0.13);}
+.modal-head h1{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.6px;line-height:1.2;color:var(--text-primary);margin-bottom:12px;}
+.modal-byline{font-size:13px;color:var(--text-tertiary);display:flex;gap:16px;flex-wrap:wrap;}
+
+.modal-body{padding:40px 44px;}
+.modal-body p{font-size:16.5px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;}
+.modal-body h2{font-size:22px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin:38px 0 14px;line-height:1.2;}
+.modal-body h3{font-size:18px;font-weight:600;color:var(--text-primary);margin:28px 0 10px;}
+.modal-body .lead{font-size:19px;line-height:1.68;color:#3d3d3f;font-weight:400;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid rgba(0,0,0,0.07);}
+
+/* spec table in modal */
+.spec-tbl{width:100%;border-collapse:collapse;margin:24px 0;font-size:14.5px;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,0.07);}
+.spec-tbl thead{background:rgba(0,113,227,0.08);}
+.spec-tbl thead th{padding:12px 16px;text-align:left;font-weight:600;color:var(--accent);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;}
+.spec-tbl tbody tr{border-bottom:1px solid rgba(0,0,0,0.05);}
+.spec-tbl tbody tr:last-child{border-bottom:none;}
+.spec-tbl tbody tr:hover{background:rgba(0,113,227,0.03);}
+.spec-tbl td{padding:11px 16px;vertical-align:top;}
+.spec-tbl td:first-child{font-weight:500;color:var(--text-secondary);width:38%;}
+.spec-tbl td strong{color:var(--accent);}
+
+.pullquote {
+  border-left:3px solid var(--accent);padding:18px 24px;margin:32px 0;
+  background:rgba(0,113,227,0.05);border-radius:0 12px 12px 0;
+}
+.pullquote p{font-size:18px !important;font-style:italic;color:var(--text-primary) !important;margin:0 !important;}
+
+.info-box {
+  background:rgba(0,113,227,0.06);border:1px solid rgba(0,113,227,0.15);
+  border-radius:14px;padding:20px 24px;margin:24px 0;
+}
+.info-box-ttl{font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.info-box p{font-size:14.5px !important;color:#3d3d3f !important;margin:0 !important;line-height:1.62 !important;}
+
+.article-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid rgba(0,0,0,0.07);}
+.atag{
+  display:inline-flex;align-items:center;height:26px;padding:0 12px;
+  background:rgba(0,113,227,0.07);color:var(--accent);font-size:12px;font-weight:500;
+  border-radius:13px;border:1px solid rgba(0,113,227,0.14);cursor:pointer;
+  text-decoration:none;transition:background 0.18s;
+}
+.atag:hover{background:rgba(0,113,227,0.14);}
+
+/* ─── ARTICLE CARDS GRID ─── */
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;}
+
+.article-card {
+  background:rgba(255,255,255,0.65);
+  border:1px solid rgba(255,255,255,0.90);
+  border-radius:20px;overflow:hidden;
+  backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 6px 28px rgba(0,0,0,0.08);
+  cursor:pointer;transition:transform 0.22s,box-shadow 0.22s;
+  text-decoration:none;display:block;
+}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 16px 48px rgba(0,0,0,0.13);}
+
+.card-thumb{height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.ct1{background:linear-gradient(145deg,#ddeeff,#c8e0ff);}
+.ct2{background:linear-gradient(145deg,#e8deff,#d4c8f8);}
+.ct3{background:linear-gradient(145deg,#d4f0e4,#c0e8d4);}
+
+.card-body{padding:20px;}
+.card-cat{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:7px;}
+.card-title{font-size:16px;font-weight:600;color:var(--text-primary);line-height:1.35;margin-bottom:7px;letter-spacing:-0.2px;}
+.card-excerpt{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;}
+.card-date{font-size:12px;color:var(--text-tertiary);}
+.card-link{font-size:13px;color:var(--accent);font-weight:500;margin-top:10px;display:inline-flex;align-items:center;gap:4px;}
+.card-link::after{content:'→';}
+
+/* ─── SUBSCRIBE SECTION ─── */
+.subscribe-section {
+  margin:0 24px 80px;max-width:1080px;margin-left:auto;margin-right:auto;
+}
+.subscribe-glass {
+  background:rgba(255,255,255,0.65);
+  border:1px solid rgba(255,255,255,0.92);
+  border-radius:24px;
+  backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);
+  box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 8px 40px rgba(0,0,0,0.08);
+  padding:52px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;
+}
+.subscribe-glass h2{font-size:28px;font-weight:700;letter-spacing:-0.5px;color:var(--text-primary);margin-bottom:8px;}
+.subscribe-glass p{font-size:15px;color:var(--text-secondary);max-width:380px;line-height:1.6;}
+.sub-form{display:flex;gap:10px;flex-wrap:wrap;}
+.sub-input {
+  height:46px;padding:0 18px;font-size:14.5px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:23px;outline:none;color:var(--text-primary);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 2px 8px rgba(0,0,0,0.06);
+  min-width:220px;font-family:inherit;
+  transition:border-color 0.18s,box-shadow 0.18s;
+}
+.sub-input:focus{border-color:rgba(0,113,227,0.4);box-shadow:0 0 0 3px rgba(0,113,227,0.1),0 2px 0 rgba(255,255,255,0.95) inset;}
+.sub-input::placeholder{color:var(--text-tertiary);}
+.sub-btn {
+  height:46px;padding:0 24px;font-size:14.5px;font-weight:500;
+  background:var(--accent);color:white;border:none;border-radius:23px;
+  cursor:pointer;transition:opacity 0.18s,transform 0.15s;
+  box-shadow:0 4px 16px rgba(0,113,227,0.35);font-family:inherit;
+}
+.sub-btn:hover{opacity:0.88;transform:translateY(-1px);}
+
+/* ─── ABOUT SECTION ─── */
+.about-glass {
+  background:rgba(255,255,255,0.65);
+  border:1px solid rgba(255,255,255,0.92);
+  border-radius:24px;
+  backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);
+  box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 8px 40px rgba(0,0,0,0.08);
+  padding:44px;
+  display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap;
+}
+.about-avatar {
+  width:80px;height:80px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#0071e3,#5ac8fa);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:700;color:white;
+  box-shadow:0 4px 20px rgba(0,113,227,0.3);
+}
+.about-content h2{font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin-bottom:10px;}
+.about-content p{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;}
+.social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
+.social-link{
+  display:inline-flex;align-items:center;height:34px;padding:0 16px;
+  background:rgba(0,113,227,0.07);border:1px solid rgba(0,113,227,0.14);
+  color:var(--accent);font-size:13px;font-weight:500;border-radius:17px;
+  text-decoration:none;transition:background 0.18s;
+}
+.social-link:hover{background:rgba(0,113,227,0.14);}
+
+/* ─── FOOTER ─── */
+footer {
+  background:rgba(255,255,255,0.65);
+  border-top:1px solid rgba(255,255,255,0.9);
+  backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);
+  padding:40px 24px;
+  box-shadow:0 -1px 0 rgba(0,0,0,0.05);
+}
+.footer-inner{max-width:1080px;margin:0 auto;}
+.footer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;flex-wrap:wrap;}
+.footer-logo{font-size:20px;font-weight:700;color:var(--text-primary);letter-spacing:-0.4px;text-decoration:none;}
+.footer-logo span{color:var(--accent);}
+.footer-links{display:flex;gap:4px;flex-wrap:wrap;}
+.footer-links a{
+  font-size:13.5px;color:var(--text-secondary);text-decoration:none;
+  padding:4px 12px;border-radius:12px;transition:background 0.18s,color 0.18s;
+}
+.footer-links a:hover{color:var(--accent);background:rgba(0,113,227,0.07);}
+.footer-bottom{border-top:1px solid rgba(0,0,0,0.07);padding-top:18px;font-size:12px;color:var(--text-tertiary);}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── DEALS SECTION ─── */
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.deal-card{
+  background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.90);
+  border-radius:18px;padding:22px;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  box-shadow:0 2px 0 rgba(255,255,255,0.95) inset,0 4px 20px rgba(0,0,0,0.07);
+  transition:transform 0.2s;cursor:pointer;text-decoration:none;display:block;
+}
+.deal-card:hover{transform:translateY(-3px);}
+.deal-price{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:4px;}
+.deal-name{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:5px;}
+.deal-desc{font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px;}
+.deal-badge{display:inline-flex;align-items:center;height:22px;padding:0 10px;background:rgba(52,199,89,0.1);border:1px solid rgba(52,199,89,0.2);color:#1a8a37;font-size:11px;font-weight:600;border-radius:11px;}
+</style>
+</head>
+<body>
+
+<!-- ──────────── NAV ──────────── -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">i<span>BigNick</span>Tech</a>
+  <ul class="nav-links">
+    <li><a href="#news">News</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#rumors">Rumors</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#subscribe" class="nav-subscribe">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- ──────────── CHROME BAR ──────────── -->
+<div style="height:76px;"></div>
+<div class="chrome-bar">
+  <strong>iBigNickTech</strong>
+  <span class="chrome-sep">·</span>
+  <span>Your #1 source for all things Apple</span>
+  <span class="chrome-sep">·</span>
+  <span>🔥 Breaking: <a href="#article" style="color:var(--accent);text-decoration:none;font-weight:600;">iPhone Fold coming September 2026</a></span>
+  <span class="chrome-sep">·</span>
+  <a href="#subscribe" style="color:var(--accent);font-weight:600;text-decoration:none;">Newsletter →</a>
+</div>
+<div class="chrome-divider"></div>
+
+<!-- ──────────── HERO ──────────── -->
+<section class="hero" id="home">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+  <div class="hero-eyebrow"><span class="live-dot"></span>Live Coverage &amp; Analysis</div>
+  <h1>Everything<br><em>Apple.</em><br>All the Time.</h1>
+  <p class="hero-sub">Deep dives, breaking rumors, and real-world reviews from someone who actually lives and breathes the Apple ecosystem.</p>
+  <div class="hero-cta-group">
+    <a href="#article" class="btn-primary">Read Latest Story</a>
+    <a href="#about" class="btn-glass-light">About Nick</a>
+  </div>
+</section>
+
+<div class="chrome-divider"></div>
+
+<!-- ──────────── FEATURED ──────────── -->
+<section class="section" id="news">
+  <p class="section-label">Featured Story</p>
+  <h2 class="section-title">The rumor mill is on fire.</h2>
+  <p class="section-sub">Apple's first foldable iPhone is shaping up to be its most ambitious product in a decade. Here's everything we know.</p>
+
+  <div class="glass-card featured-article reveal" id="featured-card">
+    <div class="featured-visual">
+      <!-- iPhone Fold illustration -->
+      <div class="fold-wrap">
+        <div class="fold-body">
+          <div class="fold-screen-top">
+            <div class="fold-status-bar"></div>
+            <div class="fold-time-txt">9:41 AM</div>
+            <div class="fold-app-row">
+              <div class="fapp" style="background:linear-gradient(135deg,#0071e3,#5ac8fa);"></div>
+              <div class="fapp" style="background:linear-gradient(135deg,#30d158,#34c759);"></div>
+              <div class="fapp" style="background:linear-gradient(135deg,#ff375f,#ff9f0a);"></div>
+              <div class="fapp" style="background:linear-gradient(135deg,#bf5af2,#5e5ce6);"></div>
+            </div>
+          </div>
+          <div class="fold-hinge-bar"></div>
+          <div class="fold-screen-bot">
+            <div class="fold-grid">
+              <div class="fgapp" style="background:linear-gradient(135deg,#0071e3,#5ac8fa);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#ff375f,#ff9f0a);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#30d158,#34c759);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#bf5af2,#5e5ce6);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#ff9f0a,#ffd60a);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#5ac8fa,#0071e3);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#636366,#8e8e93);"></div>
+              <div class="fgapp" style="background:linear-gradient(135deg,#ff375f,#bf5af2);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Spec badges -->
+      <div class="spec-badge sb1"><span class="bv">7.8"</span>Inner Display</div>
+      <div class="spec-badge sb2"><span class="bv">~$2,000</span>Starting Price</div>
+      <div class="spec-badge sb3"><span class="bv">Sept 2026</span>Expected Launch</div>
+    </div>
+
+    <div class="featured-content">
+      <span class="cat-pill">Exclusive Rumor</span>
+      <h2>iPhone Fold: Apple's Most Ambitious Device Is Almost Here</h2>
+      <p class="excerpt">After years of speculation, every credible data point now points to one thing — Apple is ready to fold. Supply chain signals, JPMorgan analysts, and iOS 27 code references all converge on September 2026.</p>
+      <div class="article-meta">
+        <span>June 15, 2026</span>
+        <span>·</span>
+        <span>8 min read</span>
+        <span>·</span>
+        <span>By Nick</span>
+      </div>
+      <a href="#article" class="read-more" id="featuredReadMore">Read the Full Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── FULL ARTICLE (anchor target) ──────────── -->
+<section class="section" id="article" style="padding-top:40px;">
+  <div class="glass-card reveal" style="overflow:visible;">
+
+    <!-- Article Header -->
+    <div style="padding:48px 52px 36px;border-bottom:1px solid rgba(0,0,0,0.06);background:rgba(255,255,255,0.4);">
+      <span class="cat-pill" style="margin-bottom:18px;">Exclusive Rumor</span>
+      <h1 style="font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-0.8px;line-height:1.2;color:var(--text-primary);margin-bottom:14px;">iPhone Fold: Everything We Know About Apple's First Foldable Phone</h1>
+      <div style="font-size:13px;color:var(--text-tertiary);display:flex;gap:16px;flex-wrap:wrap;">
+        <span>By Nick · iBigNickTech</span>
+        <span>June 15, 2026</span>
+        <span>8 min read</span>
+      </div>
+    </div>
+
+    <!-- Article Body -->
+    <div style="padding:48px 52px;max-width:800px;">
+      <p style="font-size:20px;line-height:1.7;color:#3d3d3f;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid rgba(0,0,0,0.07);">For nearly a decade, "foldable iPhone" existed purely in the realm of patent filings and wishful thinking. That era is officially over. Every credible data point now converges on a single conclusion: Apple's first folding phone is coming, and September 2026 is the date circled in red.</p>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">Let's be clear about what makes this moment different from the dozen times before. This time, we have converging data from supply chain sources, financial analysts, and — most tellingly — evidence buried inside iOS 27's own code. When you find multi-panel layout logic and hinge-state APIs in a beta OS, the device is real.</p>
+
+      <div class="info-box">
+        <div class="info-box-ttl">⚡ Breaking</div>
+        <p>JPMorgan analyst Samik Chatterjee has gone on record pegging the iPhone Fold's launch at September 2026, alongside the iPhone 18 Pro lineup, with a starting price of $1,999. This is no longer just a leaker whisper — it's Wall Street calling the shot.</p>
+      </div>
+
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin:40px 0 14px;line-height:1.2;">What It's Going to Look Like</h2>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">After early prototype testing explored a clamshell design in 2024, every subsequent report has firmly landed on a book-style form factor — think Samsung Galaxy Z Fold, but unmistakably Apple. When unfolded, you're looking at a 7.7–7.8 inch internal OLED display with a 4:3 aspect ratio — basically a mini iPad that fits in your pocket.</p>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">The outer cover screen lands in the 5.3–5.5 inch range, which is meaningfully larger than Samsung's cover screens and far more practical for one-handed use. One genuinely unusual detail: volume buttons are moving to the <em>top-right</em> side of the device — not a stylistic choice, but an engineering necessity driven by motherboard placement and hinge cable routing.</p>
+
+      <div class="pullquote">
+        <p>"Apple's been willing to hold out so long before launching its first foldable — the consensus from current leaks tells a story about what Apple is willing to trade, and what it isn't."</p>
+      </div>
+
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin:40px 0 14px;">The Specs That Matter</h2>
+
+      <table class="spec-tbl">
+        <thead><tr><th>Specification</th><th>What We Expect</th></tr></thead>
+        <tbody>
+          <tr><td>Internal Display</td><td><strong>7.7–7.8" OLED, 4:3 ratio, ProMotion 120Hz</strong></td></tr>
+          <tr><td>Cover Display</td><td><strong>5.3–5.5" OLED, full-width usable</strong></td></tr>
+          <tr><td>Chip</td><td><strong>A20 Pro on TSMC 2nm, WMCM packaging</strong></td></tr>
+          <tr><td>RAM</td><td><strong>12GB stacked directly on the chip wafer</strong></td></tr>
+          <tr><td>Storage</td><td><strong>256GB – 1TB</strong></td></tr>
+          <tr><td>Modem</td><td><strong>Apple C2 (3rd-gen in-house baseband)</strong></td></tr>
+          <tr><td>Folded thickness</td><td><strong>~9–9.5mm (Ming-Chi Kuo)</strong></td></tr>
+          <tr><td>Cameras</td><td><strong>Main + ultra-wide (telephoto may be omitted)</strong></td></tr>
+          <tr><td>Battery</td><td><strong>Largest ever in an iPhone</strong></td></tr>
+          <tr><td>Starting price</td><td><strong>$1,999 (JPMorgan); some estimates up to $2,399</strong></td></tr>
+          <tr><td>Expected launch</td><td><strong>September 2026 alongside iPhone 18 Pro</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin:40px 0 14px;">The Crease Problem — and How Apple Solved It</h2>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">Every foldable phone today has one Achilles' heel: the crease. Apple characteristically decided not to ship until it was gone. Multiple reports indicate the iPhone Fold will debut with a genuinely crease-free inner screen — a first for any foldable smartphone. The titanium hinge mechanism is the engineering centerpiece that made this possible. Apple's been sitting on the sidelines precisely because eliminating the crease was the bar it set for itself.</p>
+
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin:40px 0 14px;">Is September Actually Happening?</h2>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">Mass production is expected to begin in August 2026 — a tight window but in line with Apple's supply chain cadence. One wrinkle: analyst Tim Long suggests the Fold might be announced in September but not actually ship until December 2026, following the Vision Pro playbook. Either way, the device is real and imminent.</p>
+
+      <div class="info-box">
+        <div class="info-box-ttl">📱 Nick's Take</div>
+        <p>I've been covering Apple since the original iPhone, and the Fold feels like that kind of moment again. If Apple has solved the crease, the battery, and the software, this is day-one purchase territory for me. I'll be in line. Will you?</p>
+      </div>
+
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--text-primary);margin:40px 0 14px;">What This Means for iOS</h2>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">A folding display demands a complete rethinking of software. iOS 27 is expected to introduce adaptive layouts that respond to the fold state in real time — Maps splitting into a navigation panel and search panel, email showing a persistent inbox alongside an open message. The iOS 26 Liquid Glass design language sets this up beautifully: translucent panels that refract content behind them work elegantly in a multi-panel layout.</p>
+
+      <p style="font-size:17px;line-height:1.78;color:var(--text-primary);margin-bottom:22px;">Set your September 2026 calendar alert. iBigNickTech will have complete hands-on coverage the moment Apple drops this thing.</p>
+
+      <div class="article-tags">
+        <span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span>
+        <a href="#rumors" class="atag">iPhone Fold</a>
+        <a href="#rumors" class="atag">Apple Rumors</a>
+        <a href="#news" class="atag">iPhone 18</a>
+        <a href="#reviews" class="atag">Foldable iPhone</a>
+        <a href="#news" class="atag">A20 Pro</a>
+        <a href="#news" class="atag">WWDC 2026</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── MORE ARTICLES ──────────── -->
+<section class="section" id="reviews" style="padding-top:32px;">
+  <div class="chrome-divider" style="margin-bottom:52px;"></div>
+  <p class="section-label">Latest Stories</p>
+  <h2 class="section-title">More from iBigNickTech</h2>
+  <p class="section-sub">All things Apple, straight from the source.</p>
+
+  <div class="articles-grid">
+    <!-- Card 1 -->
+    <a href="#" class="article-card reveal" onclick="openModal('air');return false;">
+      <div class="card-thumb ct1">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,rgba(0,113,227,0.25),transparent 65%);"></div>
+        <div style="position:relative;width:58px;height:88px;background:linear-gradient(145deg,#e8eef8,#f4f8ff);border-radius:14px;border:1.5px solid rgba(0,113,227,0.2);box-shadow:0 8px 24px rgba(0,0,0,0.12),0 2px 0 rgba(255,255,255,0.9) inset;"></div>
+        <div style="position:absolute;bottom:12px;right:16px;font-size:10px;color:rgba(0,113,227,0.7);font-weight:700;letter-spacing:0.08em;">REVIEW</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Review</div>
+        <div class="card-title">iPhone 17 Air: Six Months In — Is Thin Worth It?</div>
+        <div class="card-excerpt">Apple's thinnest iPhone ever promised a new kind of portability. After half a year of daily use, here's my honest verdict.</div>
+        <div class="card-date">May 28, 2026</div>
+        <div class="card-link">Read review</div>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a href="#" class="article-card reveal" onclick="openModal('liquidglass');return false;">
+      <div class="card-thumb ct2">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(120,0,255,0.15),transparent 65%);"></div>
+        <div style="position:relative;width:72px;height:72px;background:rgba(255,255,255,0.60);border:1px solid rgba(255,255,255,0.95);border-radius:22px;backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.10),0 2px 0 rgba(255,255,255,0.95) inset;">
+          <div style="width:34px;height:34px;background:linear-gradient(135deg,#5e5ce6,#bf5af2);border-radius:10px;"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Deep Dive</div>
+        <div class="card-title">iOS 26 Liquid Glass: The Design Language That Changes Everything</div>
+        <div class="card-excerpt">Apple's most radical visual overhaul since iOS 7 isn't just aesthetics. It's setting the stage for a new era of Apple hardware.</div>
+        <div class="card-date">June 10, 2026</div>
+        <div class="card-link">Read deep dive</div>
+      </div>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="#" class="article-card reveal" onclick="openModal('macos');return false;">
+      <div class="card-thumb ct3">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(0,180,100,0.15),transparent 65%);"></div>
+        <div style="position:relative;display:flex;gap:8px;">
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#30d158,#34c759);border-radius:8px;box-shadow:0 4px 10px rgba(52,199,89,0.3);"></div>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#0071e3,#5ac8fa);border-radius:8px;box-shadow:0 4px 10px rgba(0,113,227,0.3);"></div>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#ff9f0a,#ffd60a);border-radius:8px;box-shadow:0 4px 10px rgba(255,159,10,0.3);"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">News</div>
+        <div class="card-title">macOS Tahoe 26: Every Feature Worth Knowing About</div>
+        <div class="card-excerpt">Liquid Glass comes to the Mac. A complete breakdown of everything new, from the redesigned Dock to new Continuity features.</div>
+        <div class="card-date">June 9, 2026</div>
+        <div class="card-link">Read the story</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ──────────── RUMORS SECTION ──────────── -->
+<section class="section" id="rumors" style="padding-top:32px;">
+  <div class="chrome-divider" style="margin-bottom:52px;"></div>
+  <p class="section-label">Rumor Mill</p>
+  <h2 class="section-title">What's Coming Next</h2>
+  <p class="section-sub">The latest whispers from supply chains, leakers, and analysts.</p>
+  <div class="articles-grid">
+    <a href="#" class="article-card reveal" onclick="openModal('airpods');return false;">
+      <div class="card-thumb" style="background:linear-gradient(145deg,#fff0e8,#ffe4d0);">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,100,0,0.1),transparent 65%);"></div>
+        <div style="position:relative;font-size:36px;">🎧</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Rumor</div>
+        <div class="card-title">AirPods Pro 3: Health Sensors, Hearing Aid Mode Overhaul</div>
+        <div class="card-excerpt">The next AirPods Pro may include a body temperature sensor and real-time hearing health monitoring.</div>
+        <div class="card-date">June 12, 2026</div>
+        <div class="card-link">Read rumor</div>
+      </div>
+    </a>
+    <a href="#" class="article-card reveal" onclick="openModal('watch');return false;">
+      <div class="card-thumb" style="background:linear-gradient(145deg,#e8f8f0,#d4f0e4);">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,180,80,0.1),transparent 65%);"></div>
+        <div style="position:relative;font-size:36px;">⌚</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Rumor</div>
+        <div class="card-title">Apple Watch Series 11: Blood Pressure Monitoring Finally Real?</div>
+        <div class="card-excerpt">Multiple supply chain sources suggest blood pressure monitoring will debut in the Series 11 this fall.</div>
+        <div class="card-date">June 8, 2026</div>
+        <div class="card-link">Read rumor</div>
+      </div>
+    </a>
+    <a href="#" class="article-card reveal" onclick="openModal('mac');return false;">
+      <div class="card-thumb" style="background:linear-gradient(145deg,#f0e8ff,#e4d8f8);">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(120,0,255,0.08),transparent 65%);"></div>
+        <div style="position:relative;font-size:36px;">💻</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Rumor</div>
+        <div class="card-title">M5 MacBook Pro: Liquid Glass Meets the Most Powerful Mac Ever</div>
+        <div class="card-excerpt">Apple's next Pro laptop is expected to ship with the M5 chip and a complete Liquid Glass UI refresh.</div>
+        <div class="card-date">June 5, 2026</div>
+        <div class="card-link">Read rumor</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ──────────── DEALS ──────────── -->
+<section class="section" id="deals" style="padding-top:32px;">
+  <div class="chrome-divider" style="margin-bottom:52px;"></div>
+  <p class="section-label">Deals</p>
+  <h2 class="section-title">Best Apple Deals Right Now</h2>
+  <p class="section-sub">Curated daily. Nick-approved savings on the gear you actually want.</p>
+  <div class="deals-grid">
+    <a href="https://www.apple.com/shop/buy-iphone" target="_blank" class="deal-card reveal">
+      <div class="deal-price">$799</div>
+      <div class="deal-name">iPhone 17</div>
+      <div class="deal-desc">The latest standard iPhone with A19 chip and upgraded cameras. Now with iOS 26 Liquid Glass out of the box.</div>
+      <span class="deal-badge">Save $100 at Apple</span>
+    </a>
+    <a href="https://www.apple.com/shop/buy-mac/macbook-pro" target="_blank" class="deal-card reveal">
+      <div class="deal-price">$1,599</div>
+      <div class="deal-name">MacBook Pro 14" M4</div>
+      <div class="deal-desc">Insane battery life, best-in-class display, and M4 performance. The laptop that changed everything.</div>
+      <span class="deal-badge">Lowest price this year</span>
+    </a>
+    <a href="https://www.apple.com/shop/buy-airpods/airpods-pro" target="_blank" class="deal-card reveal">
+      <div class="deal-price">$179</div>
+      <div class="deal-name">AirPods Pro 2</div>
+      <div class="deal-desc">Clinical-grade hearing health, best-in-class ANC, and seamless Apple ecosystem integration.</div>
+      <span class="deal-badge">$70 off — Best Buy</span>
+    </a>
+  </div>
+</section>
+
+<!-- ──────────── ABOUT ──────────── -->
+<section class="section" id="about" style="padding-top:32px;">
+  <div class="chrome-divider" style="margin-bottom:52px;"></div>
+  <p class="section-label">About</p>
+  <h2 class="section-title">Who Is Nick?</h2>
+  <div class="about-glass reveal">
+    <div class="about-avatar">N</div>
+    <div class="about-content" style="flex:1;min-width:220px;">
+      <h2>Hey, I'm Nick.</h2>
+      <p>I've been obsessively covering Apple since the original iPhone launched in 2007. iBigNickTech is my corner of the internet where I write about everything in the Apple ecosystem — from day-one hardware reviews to deep-dive supply chain analysis.</p>
+      <p>No sponsored content. No affiliate agendas on rumor posts. Just my honest takes on the company that changed personal technology forever.</p>
+      <div class="social-links">
+        <a href="mailto:nick@ibignicktech.com" class="social-link">✉ Email Nick</a>
+        <a href="https://twitter.com" target="_blank" class="social-link">𝕏 Twitter</a>
+        <a href="https://mastodon.social" target="_blank" class="social-link">Mastodon</a>
+        <a href="#subscribe" class="social-link">Newsletter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── SUBSCRIBE ──────────── -->
+<section class="subscribe-section" id="subscribe">
+  <div class="subscribe-glass reveal">
+    <div>
+      <h2>The iBigNickTech Newsletter</h2>
+      <p>Weekly Apple analysis, rumors, and deals — straight to your inbox. No spam, ever. Unsubscribe anytime.</p>
+    </div>
+    <div class="sub-form">
+      <input type="email" class="sub-input" placeholder="your@email.com">
+      <button class="sub-btn" onclick="handleSubscribe(this)">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── FOOTER ──────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="#home" class="footer-logo">i<span>BigNick</span>Tech</a>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#rumors">Rumors</a>
+        <a href="#deals">Deals</a>
+        <a href="#about">About</a>
+        <a href="mailto:nick@ibignicktech.com">Contact</a>
+        <a href="#subscribe">Newsletter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 iBigNickTech. Not affiliated with Apple Inc. All Apple product names and logos are property of Apple Inc.</p>
+      <p style="margin-top:5px;">Made with ♥ for the Apple community by Nick.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ──────────── MODALS ──────────── -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="cat-pill" id="modal-cat"></span>
+      <h1 id="modal-title" style="margin-top:14px;"></h1>
+      <div class="modal-byline" id="modal-byline"></div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── Nav scroll ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── Scroll reveal ── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+reveals.forEach(el => io.observe(el));
+
+/* ── Subscribe handler ── */
+function handleSubscribe(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value || !input.value.includes('@')) {
+    input.style.borderColor = 'rgba(255,59,48,0.5)';
+    input.style.boxShadow = '0 0 0 3px rgba(255,59,48,0.1)';
+    return;
+  }
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#30d158';
+  input.value = '';
+  input.style.borderColor = '';
+  input.style.boxShadow = '';
+  setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; }, 3000);
+}
+
+/* ── Modal system ── */
+const modalData = {
+  air: {
+    cat: 'Review',
+    title: 'iPhone 17 Air: Six Months In — Is Thin Worth It?',
+    byline: 'By Nick · iBigNickTech · May 28, 2026 · 6 min read',
+    body: `<p class="lead">Apple's iPhone 17 Air is the thinnest iPhone ever made. At just 5.5mm, it's genuinely shocking to hold. But after six months of daily use, the real question is whether thinness alone justifies the trade-offs.</p>
+    <h2>What Apple Got Right</h2>
+    <p>The Air is absolutely beautiful. The titanium frame and new color options make it feel premium in a way no iPhone has since the original 4. The A19 chip is blistering fast, and the camera system — while it loses the telephoto from the Pro — takes stunning photos in daylight.</p>
+    <h2>The Trade-offs</h2>
+    <p>Battery life is where you feel the thinness most. I average about 16 hours of screen-on time, which is respectable but noticeably less than the 17 Pro. The camera bump is also larger proportionally, which feels slightly awkward on such a thin chassis. And yes, it's more fragile than any iPhone since the iPhone 6.</p>
+    <h2>The Verdict</h2>
+    <p>If you want the most beautiful, most pocketable iPhone Apple has ever made and can live with slightly less battery, the Air is genuinely wonderful. But if you want the best all-around iPhone? The Pro is still the answer.</p>
+    <div class="article-tags"><span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span><a href="#reviews" class="atag" onclick="closeModal()">iPhone 17 Air</a><a href="#reviews" class="atag" onclick="closeModal()">Review</a><a href="#reviews" class="atag" onclick="closeModal()">iPhone</a></div>`
+  },
+  liquidglass: {
+    cat: 'Deep Dive',
+    title: 'iOS 26 Liquid Glass: The Design Language That Changes Everything',
+    byline: 'By Nick · iBigNickTech · June 10, 2026 · 7 min read',
+    body: `<p class="lead">Apple's most radical visual overhaul since iOS 7 isn't just about making things look prettier. Liquid Glass is a design system built for a multi-device, multi-form-factor future — and now that the iPhone Fold is incoming, the strategy is crystal clear.</p>
+    <h2>What Is Liquid Glass?</h2>
+    <p>Liquid Glass is a translucent material system introduced across iOS 26, iPadOS 26, and macOS Tahoe 26. It extends classic glassmorphism with physically plausible optical effects — refraction, specular highlights, and dynamic blur that responds to the content behind it. Navigation bars, tab bars, sidebars, and controls are all crafted from this new material.</p>
+    <h2>Why It Matters for the iPhone Fold</h2>
+    <p>Here's the strategic insight that most coverage missed: Liquid Glass sidebars that refract content behind them are <em>perfectly designed</em> for split-screen foldable interfaces. Apple's design team didn't accidentally ship a UI system ideal for multi-panel layouts right before launching a multi-panel device. Liquid Glass is the visual language of iOS 27 before iOS 27 ships.</p>
+    <h2>The Reaction</h2>
+    <p>Reception has been divided. Some users find the heavy translucency visually noisy, especially with colorful wallpapers. Others — particularly Vision Pro users — feel immediately at home. Apple has added accessibility options to reduce the effect for users who prefer higher contrast.</p>
+    <div class="article-tags"><span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span><a href="#news" class="atag" onclick="closeModal()">iOS 26</a><a href="#news" class="atag" onclick="closeModal()">Liquid Glass</a><a href="#news" class="atag" onclick="closeModal()">Design</a></div>`
+  },
+  macos: {
+    cat: 'News',
+    title: 'macOS Tahoe 26: Every Feature Worth Knowing About',
+    byline: 'By Nick · iBigNickTech · June 9, 2026 · 5 min read',
+    body: `<p class="lead">Liquid Glass comes to the Mac. macOS Tahoe 26 is the most visually dramatic update to the desktop OS since Big Sur — and for the first time, iOS and macOS feel like they're truly running the same design system.</p>
+    <h2>The New Dock</h2>
+    <p>The Dock is now fully Liquid Glass — translucent, with subtle refraction of the desktop wallpaper behind it. App icons have been redesigned with layered glass aesthetics. The effect is especially striking with the new Dynamic Wallpapers that Apple introduced alongside Tahoe.</p>
+    <h2>Sidebars Everywhere</h2>
+    <p>Finder, Notes, Mail, Safari — sidebars across all native apps have been rebuilt with Liquid Glass. They're now adaptive: on wider displays, sidebars expand with more detail; on constrained windows, they collapse to icon-only mode. It's the most iPad-like macOS has ever felt, which is either thrilling or alarming depending on your perspective.</p>
+    <h2>Apple Intelligence Upgrades</h2>
+    <p>Apple Intelligence in Tahoe 26 adds a new on-device summarization engine for Mail and Messages that runs entirely locally on Apple Silicon Macs. The new Writing Tools have been expanded with a "Match My Voice" feature that learns from your own writing history.</p>
+    <div class="article-tags"><span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span><a href="#news" class="atag" onclick="closeModal()">macOS Tahoe</a><a href="#news" class="atag" onclick="closeModal()">Mac</a><a href="#news" class="atag" onclick="closeModal()">WWDC 2025</a></div>`
+  },
+  airpods: {
+    cat: 'Rumor',
+    title: 'AirPods Pro 3: Health Sensors, Hearing Aid Mode Overhaul',
+    byline: 'By Nick · iBigNickTech · June 12, 2026 · 4 min read',
+    body: `<p class="lead">The next AirPods Pro may be Apple's biggest bet on health tech in a wearable yet — with a body temperature sensor and a dramatically upgraded hearing health platform that goes far beyond what FDA-cleared hearing aid mode currently offers.</p>
+    <h2>What the Rumors Say</h2>
+    <p>Multiple supply chain sources point to a new sensor array inside AirPods Pro 3 capable of detecting skin temperature through the ear canal — more accurate than wrist-based measurements. Combined with existing heart rate work, this would make AirPods the most capable health accessory Apple makes outside of Watch.</p>
+    <h2>Hearing Health Overhaul</h2>
+    <p>The current Hearing Aid feature in AirPods Pro 2 is impressive but requires a clinical hearing test in the app. AirPods Pro 3 is rumored to automate this — conducting passive hearing assessment during regular use and adjusting hearing compensation without the formal test flow.</p>
+    <div class="article-tags"><span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span><a href="#rumors" class="atag" onclick="closeModal()">AirPods Pro</a><a href="#rumors" class="atag" onclick="closeModal()">Health</a><a href="#rumors" class="atag" onclick="closeModal()">Rumor</a></div>`
+  },
+  watch: {
+    cat: 'Rumor',
+    title: 'Apple Watch Series 11: Blood Pressure Finally Real?',
+    byline: 'By Nick · iBigNickTech · June 8, 2026 · 4 min read',
+    body: `<p class="lead">Apple has been rumored to be working on blood pressure monitoring in Apple Watch for years. Series 11 may be when it finally ships — but with an asterisk that matters.</p>
+    <h2>The Rumor</h2>
+    <p>Multiple supply chain reports from Asia suggest Apple has cracked the sensor challenge for blood pressure detection using a new photoplethysmography approach that doesn't require an inflatable cuff. The result won't give you a systolic/diastolic number — but it will detect hypertension trends over time and alert you when your patterns suggest high blood pressure.</p>
+    <h2>Why This Matters</h2>
+    <p>Hypertension is called the silent killer for a reason — most people don't know they have it until a cardiac event. A Watch that passively monitors for high-blood-pressure patterns and prompts you to see a doctor could genuinely save lives at scale. This is the kind of health feature that makes Apple Watch irreplaceable.</p>
+    <div class="article-tags"><span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span><a href="#rumors" class="atag" onclick="closeModal()">Apple Watch</a><a href="#rumors" class="atag" onclick="closeModal()">Health</a><a href="#rumors" class="atag" onclick="closeModal()">Series 11</a></div>`
+  },
+  mac: {
+    cat: 'Rumor',
+    title: 'M5 MacBook Pro: Liquid Glass Meets the Most Powerful Mac Ever',
+    byline: 'By Nick · iBigNickTech · June 5, 2026 · 4 min read',
+    body: `<p class="lead">The M5 MacBook Pro is expected this fall and every spec rumor suggests Apple is about to deliver the most powerful laptop it's ever shipped — paired with a macOS Tahoe 26 experience that finally makes the hardware feel matched to the software.</p>
+    <h2>M5 Performance</h2>
+    <p>Apple's M5 chip is expected to deliver roughly 25–30% better CPU performance and 35–40% better GPU performance over M4. Neural Engine performance is rumored to more than double, which would be transformative for on-device Apple Intelligence tasks. Early benchmark leaks from macOS developer builds are staggering.</p>
+    <h2>The Design</h2>
+    <p>Don't expect a radical external redesign — the M4 MacBook Pro chassis is excellent. What you will get is a Liquid Glass system UI that finally makes the Mac feel like it belongs to the same family as iPhone and iPad. Continuity Camera, Universal Control, and Handoff all receive upgrades in Tahoe 26 as well.</p>
+    <div class="article-tags"><span style="font-size:13px;color:var(--text-tertiary);margin-right:4px;">Tags:</span><a href="#rumors" class="atag" onclick="closeModal()">MacBook Pro</a><a href="#rumors" class="atag" onclick="closeModal()">M5</a><a href="#rumors" class="atag" onclick="closeModal()">Rumor</a></div>`
+  }
+};
+
+function openModal(key) {
+  const d = modalData[key];
+  if (!d) return;
+  document.getElementById('modal-cat').textContent = d.cat;
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-byline').innerHTML = d.byline;
+  document.getElementById('modal-body').innerHTML = d.body;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
